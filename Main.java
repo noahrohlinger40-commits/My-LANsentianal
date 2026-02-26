@@ -7,12 +7,23 @@ Description: LanSentinel is a Java-based application designed to monitor and man
 
 */
 
+import java.io.IOException;
 import java.net.InetAddress;
 
 public class Main {
+    /**
+     * @param args
+     */
     public static void main(String[] args) {
-    String ip = ""; // replace with the IP address you want to check
+    String subnet = ""; // replace with the IP address you want to check
 int timeout = 1000; // timeout in milliseconds
+int onlineCount = 0; // counter for online devices
+
+System.out.println("Scanning IP: " + subnet);
+
+for (int i = 1; i <= 10; i++) { // adjust the range as needed
+    String ip = subnet + i; // construct the IP address to check
+    
 
 try {
     InetAddress inet = InetAddress.getByName(ip);
@@ -22,15 +33,18 @@ try {
     long end = System.currentTimeMillis();
     
     if (reachable) {
-        System.out.println("Host " + ip + " is reachable.");
-        System.out.println("Time taken: " + (end - start) + " ms");
-    } else {
-        System.out.println("Host " + ip + " is not reachable.");
-        System.out.println("Time taken: " + (end - start) + " ms");
+        
+        onlineCount++; // increment the online device count
+
+        System.out.println("Online | IP: " + ip + " | Hostname: " + inet.getHostName() + " | Time: " + (end - start) + " ms");
+
     }
-} catch (Exception e) {
+} catch (IOException e) {
     System.out.println("Error: " + e.getMessage());
-    e.printStackTrace();
-        }
+      }
     }
+    System.out.println("\nScan complete.");
+
+    System.out.println("Total online devices: " + onlineCount); // print the total count of online devices
+  }
 }
